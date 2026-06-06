@@ -1,0 +1,9 @@
+
+  {
+    "tipo": "Seguridad",
+    "descripcion": "Se solicita patrullaje policial en la calle principal debido a constantes robos en horas de la noche."
+  },
+  {
+    "tipo": "Aseo urbano",
+    "descripcion": "Acumulación de basura y residuos en la esquina del parque central que obstruye el paso peatonal."
+  }

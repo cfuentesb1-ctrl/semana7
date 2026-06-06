@@ -1,0 +1,56 @@
+ACTIVIDAD SEMANA 7 - INFORME DE PRUEBAS DE API (POST Y GET /REPORTES)
+
+
+1. PRUEBA 1: REGISTRO DE UN REPORTE (MÉTODO POST)
+
+- Dirección: http://localhost:3000/reportes
+- Datos enviados (JSON):
+  {
+    "tipo": "Infraestructura",
+    "descripcion": "Daño en alumbrado público"
+  }
+
+- Respuesta del Servidor (Status: 200 OK):
+  {
+    "mensaje": "Reporte registrado",
+    "reporte": {
+      "id": 1,
+      "tipo": "Infraestructura",
+      "descripcion": "Daño en alumbrado público"
+    }
+  }
+
+ El servidor toma los datos que viajan en el cuerpo de la petición
+  ('req.body'), les genera automáticamente un identificador numérico único
+   ('id') calculando el tamaño actual del arreglo más uno, inserta este nuevo
+    objeto dentro de la memoria temporal del servidor con 'reportes.push()' 
+    y responde confirmando el éxito del registro.
+
+
+2. PRUEBA 2: CONSULTA DE REPORTES (MÉTODO GET)
+
+- Dirección: http://localhost:3000/reportes
+- Respuesta del Servidor (Status: 200 OK):
+  [
+    {
+      "id": 1,
+      "tipo": "Infraestructura",
+      "descripcion": "Daño en alumbrado público"
+    }
+  ]
+
+Explicación de qué sucede al consultar:
+Al realizar la petición GET a la ruta '/reportes', el servidor no recibe 
+parámetros en el cuerpo, sino que ejecuta la acción de retornar de manera
+ directa el arreglo global de objetos 'reportes' mediante un 'res.json(reportes)
+
+Al consultar la ruta con el método GET suceden dos cosas:
+
+1. El servidor nos devuelve una lista completa (un arreglo) con todos los
+ reportes que hemos guardado antes usando el método POST.
+2. Si registramos varias incidencias, al hacer esta consulta veremos
+ todos los problemas acumulados uno detrás de otro con su propio número de ID.
+
+En pocas palabras, el método POST sirve para guardar el reporte en la memoria 
+de la computadora y el método GET sirve para revisar la lista de todo lo que 
+se ha guardado.
